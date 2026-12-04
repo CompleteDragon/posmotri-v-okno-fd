@@ -66,7 +66,7 @@ ol {
   white-space: nowrap;
 }
 
-/* Шаг 1. Лейаут */
+/* Лейаут */
 .content {
   display: flex;
   align-items: flex-end;
@@ -103,7 +103,7 @@ ol {
   padding: 2px;
 }
 
-/* Шаг 2. Уточнение размеров */
+/* Размеры контейнеров, видео и карточек */
 .result__video-container {
   position: relative;
   inline-size: 711px;
@@ -148,7 +148,7 @@ ol {
   object-position: center;
 }
 
-/* Шаг 3. Стили текстов */
+/* Типографика */
 .search-form__fieldset {
   border: none;
 }
@@ -207,7 +207,7 @@ ol {
   overflow: hidden;
 }
 
-/* Шаг 4. Формы, чекбоксы, кнопки и состояния */
+/* Формы и элементы управления */
 .search-form__checkbox-list {
   display: flex;
   gap: 15px;
@@ -295,7 +295,6 @@ ol {
   text-decoration: none;
 }
 
-.search-form__textfield:focus,
 .search-form__textfield:focus-visible,
 .button:focus-visible,
 .content__card-link:focus-visible,
