@@ -54,6 +54,7 @@ ol {
 .custom-scrollbar::-webkit-scrollbar-thumb,
 .content__list-container::-webkit-scrollbar-thumb {
   background-color: #d9d9d9;
+  min-height: 82px; /* макет: ползунок 4 × 82, дорожка 4 × 298 */
 }
 
 .visually-hidden {
@@ -75,13 +76,14 @@ ol {
 }
 
 .result {
-  flex: 1;
+  flex: 0 0 711px;
 }
 
 .content__details {
   display: flex;
   flex-direction: column;
-  inline-size: 100%;
+  flex: 0 0 399px; /* макет: 399 = 390 карточки + 5 зазор + 4 скроллбар */
+  min-inline-size: 0;
   block-size: 100%;
   gap: 26px;
 }
@@ -99,8 +101,8 @@ ol {
   flex-direction: column;
   block-size: 298px;
   overflow-y: auto;
+  overflow-x: hidden;
   gap: 30px;
-  padding: 2px;
 }
 
 /* Размеры контейнеров, видео и карточек */
@@ -122,6 +124,7 @@ ol {
   display: flex;
   flex-direction: column;
   gap: 30px;
+  padding-inline-end: 5px; /* зазор между карточками и скроллбаром */
 }
 
 .content__list-item {
@@ -136,8 +139,8 @@ ol {
 
 .content__video-card-description-container {
   flex-grow: 1;
+  max-inline-size: 196px; /* ширину сверить с макетом */
   min-inline-size: 0;
-  padding-inline-end: 6px;
 }
 
 .content__video-card-thumbnail {
@@ -157,7 +160,7 @@ ol {
   color: #fff;
   font-size: 18px;
   font-weight: 400;
-  line-height: 21.6px;
+  line-height: 1.2;
   margin-block-end: 5px;
 }
 
@@ -166,7 +169,7 @@ ol {
   font-family: Oswald, sans-serif;
   font-size: 75px;
   font-weight: 700;
-  line-height: 70.5px;
+  line-height: 0.94;
   text-transform: uppercase;
 }
 
@@ -176,7 +179,7 @@ ol {
 
 .content__card-link {
   display: block;
-  padding: 2px;
+  padding: 0;
   text-decoration: none;
   color: #fff;
 }
@@ -189,7 +192,7 @@ ol {
   font-family: Oswald, sans-serif;
   font-size: 30px;
   font-weight: 700;
-  line-height: 30px;
+  line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
@@ -200,7 +203,7 @@ ol {
 .content__video-card-description {
   font-size: 18px;
   font-weight: 400;
-  line-height: 16.2px;
+  line-height: 0.9;
   display: -webkit-box;
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
@@ -223,7 +226,7 @@ ol {
 
 .search-form__textfield {
   inline-size: 225px;
-  block-size: 34px;
+  block-size: 27px; /* блок «Город» в макете 54px: 21.6 + 5 + 27 */
   padding: 0;
   border-top: 1px solid #fff;
   border-right: none;
@@ -264,18 +267,18 @@ ol {
   font-family: 'Fira Sans Condensed', sans-serif;
   font-size: 18px;
   font-weight: 700;
-  line-height: 21.6px;
+  line-height: 1.2;
   cursor: pointer;
 }
 
 .search-form__submit-button {
   align-self: flex-end;
   inline-size: 194px;
-  block-size: 34px;
+  block-size: 34px; /* макет: 194 × 34 */
 }
 
 .more-button {
-  inline-size: 100%;
+  inline-size: 390px; /* макет: 390 × 34 */
   block-size: 34px;
 }
 
@@ -297,8 +300,13 @@ ol {
 
 .search-form__textfield:focus-visible,
 .button:focus-visible,
-.content__card-link:focus-visible,
-.search-form__checkbox:focus-visible + .search-form__pseudo-checkbox {
+.search-form__label:has(.search-form__checkbox:focus-visible) {
   outline: 1px solid #fff;
-  outline-offset: 2px;
+  outline-offset: 1px;
+}
+
+/* Рамка внутрь, чтобы её не обрезал overflow у списка */
+.content__card-link:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: -1px;
 }
